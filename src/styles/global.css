@@ -1,0 +1,212 @@
+/* Tailwind 4 entry point. The page is plain semantic markup — no utility
+   classes are used; Tailwind is here for the token/variant pipeline and the
+   dark-mode custom variant. The visual parity layer below carries the
+   pre-migration styles verbatim. */
+@import "tailwindcss";
+
+/* Dark mode is driven by data-theme on <html> (set before first paint by an
+   inline head script), not by the media query — so the toggle wins over the
+   OS preference once a choice is made. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-paper: #fbfcfa;
+  --color-ink: #1a2420;
+  --color-muted: #5b6a63;
+  --color-accent: #0c6b5c;
+  --color-accent-ink: #084c41;
+  --color-line: #dde5e0;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  /* ===== parity layer: styles carried verbatim from the pre-migration
+     index.html inline <style>. Keep this block in sync with git history;
+     do not "improve" it here. ===== */
+  :root {
+    --paper: #fbfcfa;
+    --ink: #1a2420;
+    --muted: #5b6a63;
+    --accent: #0c6b5c;
+    --accent-ink: #084c41;
+    --line: #dde5e0;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.4rem clamp(1.2rem, 6vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .wordmark {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .wordmark b { color: var(--accent); font-weight: normal; }
+  header nav a { font-size: 0.9rem; margin-left: 1.4rem; }
+
+  main { max-width: 62rem; margin: 0 auto; padding: 0 clamp(1.2rem, 6vw, 4rem); }
+
+  .hero { padding: 3.5rem 0 2.5rem; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin: 0 0 1rem;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    line-height: 1.15;
+    margin: 0 0 1rem;
+    max-width: 34ch;
+  }
+  .hero p { max-width: 56ch; color: var(--muted); margin: 0; font-size: 1.05rem; }
+
+  /* Signature: the oracle identifier, blocked like an InChIKey */
+  .keyflow {
+    margin: 2.6rem 0 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .keyflow .row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.2rem;
+    padding: 0.8rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .keyflow .row:last-child { border-bottom: 0; }
+  .keyflow .label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    min-width: 8.5rem;
+  }
+  .keyflow code { font-family: var(--mono); font-size: 0.86rem; word-break: break-all; }
+  .key {
+    font-family: var(--mono);
+    font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+    letter-spacing: 0.04em;
+  }
+  .key .skeleton { color: var(--ink); }
+  .key .proton {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-radius: 3px;
+    padding: 0 0.15em;
+    color: var(--accent-ink);
+  }
+  .key .charge { color: var(--muted); }
+  .keyflow .row.origin { color: var(--muted); }
+  .keyflow .row.origin .src {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.1rem 0.4rem;
+  }
+
+  section { padding: 2.2rem 0; border-top: 1px solid var(--line); }
+  section > h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 1.4rem;
+    margin: 0 0 0.4rem;
+  }
+  section > p.lede { color: var(--muted); max-width: 58ch; margin: 0 0 1.8rem; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    padding: 1.1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .card h3 { margin: 0; font-size: 1rem; font-family: var(--mono); font-weight: 600; }
+  .card h3 a { text-decoration: none; color: var(--ink); }
+  .card h3 a:hover { color: var(--accent); }
+  .card p { margin: 0; font-size: 0.88rem; color: var(--muted); flex: 1; }
+  .card .meta { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .card .lang {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent-ink);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.12rem 0.45rem;
+    background: var(--paper);
+  }
+  .card img { height: 18px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.6rem clamp(1.2rem, 6vw, 4rem) 2.4rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  footer code { font-family: var(--mono); font-size: 0.8rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .key .proton { transition: background 0.2s; }
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ===== preflight compatibility patches =====
+     Tailwind's preflight makes links inherit text-decoration (no underline).
+     The pre-migration page relied on the UA default underline, so restore it
+     for visual parity. */
+  a { text-decoration: underline; }
+}
+
+/* ===== dark palette: [data-theme="dark"] overrides of the same tokens,
+   keeping the accent hue and inverting paper/ink ===== */
+[data-theme="dark"] {
+  --paper: #0e1613;
+  --ink: #e4ebe7;
+  --muted: #8fa099;
+  --accent: #43c2ac;
+  --accent-ink: #82dcc9;
+  --line: #27332f;
+}
+/* The keyflow figure and cards use a literal #fff surface above (verbatim);
+   shadow it with a raised dark surface in dark mode. */
+[data-theme="dark"] .keyflow,
+[data-theme="dark"] .card {
+  background: #15211d;
+}

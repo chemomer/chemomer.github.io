@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.vue';
+---
+
+<BaseLayout title="404 — page not found · chemomer">
+
+<header>
+  <a class="wordmark" href="/">chemo<b>mer</b></a>
+  <nav>
+    <ThemeToggle client:load />
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <p class="eyebrow">HTTP 404</p>
+    <h1>Page not found.</h1>
+    <p>The page you asked for does not exist. The landing page is at
+    <a href="/">/</a>.</p>
+  </div>
+
+</main>
+
+<footer>
+  <span>© 2026 chemomer contributors — MIT</span>
+  <span><code>~/src/chemomer/</code> · <a href="https://github.com/chemomer">github.com/chemomer</a></span>
+</footer>
+
+</BaseLayout>
