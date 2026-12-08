@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemeToggle from '../components/ThemeToggle.vue';
+---
+
+<BaseLayout>
+
+<header>
+  <a class="wordmark" href="/">chemo<b>mer</b></a>
+  <nav>
+    <a href="#packages">Packages</a>
+    <a href="https://github.com/chemomer">GitHub</a>
+    <ThemeToggle client:load />
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <p class="eyebrow">Rust · InChI · byte-exact</p>
+    <h1>A native InChI engine, gated by the oracle it was built against.</h1>
+    <p>chemomer reads molfiles and derives InChI, AuxInfo, and InChIKey —
+    byte-exact with the IUPAC InChI 1.07.5 reference implementation. Every
+    release passes the same conformance corpus the oracle recorded; a
+    difference is a failing gate, not a footnote.</p>
+
+    <figure class="keyflow" aria-label="Example derivation from the conformance corpus">
+      <div class="row origin">
+        <span class="label">input</span>
+        <span class="src">molfile</span>
+        <code>C&nbsp;9&nbsp;H&nbsp;17&nbsp;N&nbsp;1&nbsp;O&nbsp;4&nbsp;… V2000</code>
+      </div>
+      <div class="row">
+        <span class="label">InChI</span>
+        <code>InChI=1S/C9H17NO4/c1-7(11)14-8(5-9(12)13)6-10(2,3)4/h8H,5-6H2,1-4H3</code>
+      </div>
+      <div class="row">
+        <span class="label">InChIKey</span>
+        <span class="key">
+          <span class="skeleton">RDHQFKQIGNGIED</span>-
+          <span class="proton">UHFFFAOYSA</span>-
+          <span class="charge">N</span>
+        </span>
+      </div>
+      <div class="row origin">
+        <span class="label">corpus row</span>
+        <code>identity/breadth-1 — acetylcholine, oracle-recorded</code>
+      </div>
+    </figure>
+  </div>
+
+  <section id="packages">
+    <h2>Packages</h2>
+    <p class="lede">One engine, four doors. The bindings are thin wrappers over the
+    same Rust core; versions ride the engine they wrap.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><a href="https://github.com/chemomer/chemomer">chemomer</a></h3>
+        <p>The engine. Native Rust, no runtime deps, C ABI in-tree.</p>
+        <div class="meta"><span class="lang">Rust</span>
+          <a href="https://crates.io/crates/chemomer"><img src="https://img.shields.io/crates/v/chemomer.svg" alt="crates.io"></a></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/chemomer/inchi-tests">inchi-tests</a></h3>
+        <p>The conformance corpus: oracle-recorded identifiers, fixture schema, recording harness, gate contract.</p>
+        <div class="meta"><span class="lang">corpus</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/chemomer/chemomer-ts">chemomer-ts</a></h3>
+        <p>Node binding (napi). molfile in, identifier / AuxInfo / InChIKey out.</p>
+        <div class="meta"><span class="lang">Node</span>
+          <a href="https://www.npmjs.com/package/chemomer"><img src="https://img.shields.io/npm/v/chemomer.svg" alt="npm"></a></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/chemomer/chemomer-py">chemomer-py</a></h3>
+        <p>Python binding (pyo3), published to PyPI as <code>chemomer</code>.</p>
+        <div class="meta"><span class="lang">Python</span>
+          <a href="https://pypi.org/project/chemomer/"><img src="https://img.shields.io/pypi/v/chemomer.svg" alt="PyPI"></a></div>
+      </div>
+      <div class="card">
+        <h3><a href="https://github.com/chemomer/chemomer-ruby">chemomer-ruby</a></h3>
+        <p>Ruby bindings over the C ABI, published to RubyGems as <code>chemomer</code>.</p>
+        <div class="meta"><span class="lang">Ruby</span>
+          <a href="https://rubygems.org/gems/chemomer"><img src="https://img.shields.io/gem/v/chemomer.svg" alt="RubyGems"></a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 chemomer contributors — MIT</span>
+  <span><code>~/src/chemomer/</code> · <a href="https://github.com/chemomer">github.com/chemomer</a></span>
+</footer>
+
+</BaseLayout>

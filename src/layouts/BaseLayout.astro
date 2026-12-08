@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'chemomer — a native InChI engine in Rust',
+  description = 'molfile in, InChI / AuxInfo / InChIKey out — byte-exact with the IUPAC InChI reference, gated by a shared conformance corpus.',
+} = Astro.props;
+
+// Injected with set:html so the data-URI favicon stays byte-identical to the
+// pre-migration markup (an escaped attribute value would not).
+const faviconLink = `<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="%230c6b5c" stroke-width="2"/></svg>'>`;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<Fragment set:html={faviconLink} />
+<link rel="canonical" href="https://www.chemomer.org/">
+<!-- SEO delta: added — not present before the standard-stack migration. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.chemomer.org/">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<!-- Zero-FOUC theme init: resolve the theme before first paint.
+     localStorage key "theme" (light|dark), falling back to prefers-color-scheme;
+     writes data-theme="light|dark" on <html>. -->
+<script is:inline>
+  (function () {
+    try {
+      var stored = localStorage.getItem('theme');
+      var theme = (stored === 'light' || stored === 'dark')
+        ? stored
+        : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+</head>
+<body>
+<slot />
+</body>
+</html>
