@@ -31,6 +31,11 @@ node tests/acceptance/selftest.mjs
 `--root <dir>` overrides the served directory in either mode (full mode
 defaults to `dist/` in the repo root; baseline mode defaults to `.`).
 
+In default full mode the `npm ci` / `npm run build` steps run **before** the
+served root is validated: the build is what creates `dist/`, so a clean
+checkout must not abort first. If the build fails to produce the root, the
+checks report it and the run exits 1.
+
 Output is one line per check — `PASS <name>` or `FAIL <name>: <detail>` — then
 `Summary: N/N passed`. Exit code 0 iff every check passed.
 
