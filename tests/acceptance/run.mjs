@@ -177,7 +177,12 @@ async function fetchText(port, pathname) {
 }
 
 async function* walkCss(dir) {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
+  let entries;
+  try {
+    entries = await fs.readdir(dir, { withFileTypes: true });
+  } catch {
+    return; // served root missing (e.g. a failed build): nothing to scan
+  }
   for (const entry of entries) {
     if (entry.name === 'node_modules' || entry.name === '.git') continue;
     const p = path.join(dir, entry.name);
@@ -260,32 +265,35 @@ function checkNoCommittedBuildOutput(root) {
       };
 }
 
-async function runChecks({ mode, skipBuild, root, repoRoot, port, report }) {
-  // -- build -------------------------------------------------------------
-  if (mode === 'full') {
-    if (skipBuild) {
-      const st = await statOrNull(path.join(root, 'index.html'));
-      report(
-        'build:served-index',
-        Boolean(st && st.isFile()),
-        st && st.isFile() ? '' : `no index.html in served root ${root}`,
-      );
-    } else {
-      console.error(`running: npm ci (cwd ${repoRoot})`);
-      const ci = spawnSync('npm', ['ci'], { cwd: repoRoot, encoding: 'utf8' });
-      report(
-        'build:npm-ci',
-        ci.status === 0,
-        ci.status === 0 ? '' : `exit status ${ci.status}${tail(ci.stderr || ci.stdout)}`,
-      );
-      console.error(`running: npm run build (cwd ${repoRoot})`);
-      const build = spawnSync('npm', ['run', 'build'], { cwd: repoRoot, encoding: 'utf8' });
-      report(
-        'build:npm-run-build',
-        build.status === 0,
-        build.status === 0 ? '' : `exit status ${build.status}${tail(build.stderr || build.stdout)}`,
-      );
-    }
+// Default full mode: the build steps. These run BEFORE the served root is
+// validated — with no pre-existing dist/ the build is what creates it, so the
+// root cannot be checked until `npm ci` + `npm run build` have run.
+function runBuildSteps({ repoRoot, report }) {
+  console.error(`running: npm ci (cwd ${repoRoot})`);
+  const ci = spawnSync('npm', ['ci'], { cwd: repoRoot, encoding: 'utf8' });
+  report(
+    'build:npm-ci',
+    ci.status === 0,
+    ci.status === 0 ? '' : `exit status ${ci.status}${tail(ci.stderr || ci.stdout)}`,
+  );
+  console.error(`running: npm run build (cwd ${repoRoot})`);
+  const build = spawnSync('npm', ['run', 'build'], { cwd: repoRoot, encoding: 'utf8' });
+  report(
+    'build:npm-run-build',
+    build.status === 0,
+    build.status === 0 ? '' : `exit status ${build.status}${tail(build.stderr || build.stdout)}`,
+  );
+}
+
+async function runChecks({ mode, skipBuild, root, port, report }) {
+  // -- build (default-mode builds already ran in main) -------------------
+  if (mode === 'full' && skipBuild) {
+    const st = await statOrNull(path.join(root, 'index.html'));
+    report(
+      'build:served-index',
+      Boolean(st && st.isFile()),
+      st && st.isFile() ? '' : `no index.html in served root ${root}`,
+    );
   }
 
   // -- 1. route ----------------------------------------------------------
@@ -370,22 +378,30 @@ async function main() {
         ? path.resolve('.')
         : path.join(repoRoot, 'dist');
 
-  const rootSt = await statOrNull(root);
-  if (!rootSt || !rootSt.isDirectory()) {
-    console.error(`error: served root is not a directory: ${root}`);
-    process.exit(2);
-  }
-
-  const { server, port } = await startServer(root);
-
   const results = [];
   const report = (name, ok, detail) => {
     results.push({ name, ok });
     console.log(ok ? `PASS ${name}` : `FAIL ${name}: ${detail}`);
   };
 
+  // Fixed ordering: in default full mode the builds run FIRST. With no
+  // pre-existing dist/ they are what create the served root, so the root
+  // pre-check must not abort the run before they execute. If the build fails
+  // to produce the root, the checks below report it and the run exits 1.
+  const buildsCreateRoot = opts.mode === 'full' && !opts.skipBuild;
+  if (buildsCreateRoot) runBuildSteps({ repoRoot, report });
+
+  const rootSt = await statOrNull(root);
+  if ((!rootSt || !rootSt.isDirectory()) && !buildsCreateRoot) {
+    // Baseline mode and --skip-build validate the served root as-is.
+    console.error(`error: served root is not a directory: ${root}`);
+    process.exit(2);
+  }
+
+  const { server, port } = await startServer(root);
+
   try {
-    await runChecks({ ...opts, root, repoRoot, port, report });
+    await runChecks({ ...opts, root, port, report });
   } finally {
     server.close();
     if (typeof server.closeAllConnections === 'function') server.closeAllConnections();
