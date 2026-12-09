@@ -1,0 +1,5 @@
+id: chemomer
+name: Chemomer
+base: https://www.chemomer.org
+contentDir: src/content/posts
+outDir: dist/news-data

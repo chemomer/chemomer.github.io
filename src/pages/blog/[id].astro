@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThemeToggle from '../../components/ThemeToggle.vue';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const isoDate = post.data.date.toISOString().slice(0, 10);
+---
+
+<BaseLayout
+  title={`${post.data.title} — chemomer`}
+  description={post.data.description}
+  canonicalPath={post.data.canonicalPath}
+  ogType="article"
+>
+
+<header>
+  <a class="wordmark" href="/">chemo<b>mer</b></a>
+  <nav>
+    <a href="/blog">News</a>
+    <a href="https://github.com/chemomer">GitHub</a>
+    <ThemeToggle client:load />
+  </nav>
+</header>
+
+<main>
+  <article class="hero">
+    <p class="eyebrow">{isoDate}</p>
+    <h1>{post.data.title}</h1>
+    <p>{post.data.description}</p>
+  </article>
+
+  <section>
+    <Content />
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 chemomer contributors — MIT</span>
+  <span><code>~/src/chemomer/</code> · <a href="https://github.com/chemomer">github.com/chemomer</a></span>
+</footer>
+
+</BaseLayout>
