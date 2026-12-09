@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ThemeToggle from '../../components/ThemeToggle.vue';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout
+  title="News — chemomer"
+  description="Updates and announcements from the chemomer project."
+  canonicalPath="/blog"
+>
+
+<header>
+  <a class="wordmark" href="/">chemo<b>mer</b></a>
+  <nav>
+    <a href="/blog">News</a>
+    <a href="https://github.com/chemomer">GitHub</a>
+    <ThemeToggle client:load />
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <p class="eyebrow">News</p>
+    <h1>Updates from chemomer.</h1>
+    <p>Project announcements and updates, also emitted as a
+    <a href="/news-data/newsml.xml">NewsML-G2 feed</a>.</p>
+  </div>
+
+  <section>
+    <div class="grid">
+      {posts.map((post) => {
+        const isoDate = post.data.date.toISOString().slice(0, 10);
+        return (
+          <article class="card">
+            <div class="meta">
+              <span class="lang">{isoDate}</span>
+            </div>
+            <h3><a href={`/blog/${post.id}`}>{post.data.title}</a></h3>
+            <p>{post.data.description}</p>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 chemomer contributors — MIT</span>
+  <span><code>~/src/chemomer/</code> · <a href="https://github.com/chemomer">github.com/chemomer</a></span>
+</footer>
+
+</BaseLayout>
