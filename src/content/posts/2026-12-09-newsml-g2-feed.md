@@ -1,11 +1,14 @@
 ---
-title: "Chemomer launches news section and NewsML-G2 feed"
-description: "www.chemomer.org now publishes dated news posts and emits a static NewsML-G2 feed at /news-data/newsml.xml for ingestion by the Ribose network hub."
 date: 2026-12-09
 canonicalPath: "/blog/2026-12-09-newsml-g2-feed"
 schemaType: "BlogPosting"
+
+title: "Chemomer: a native InChI engine in Rust"
+description: "IUPAC InChI generation without the C toolkit — a native Rust engine with Python, TypeScript, and Ruby bindings."
 ---
 
-This site now includes a dated news section at [/blog](/blog) for project updates related to chemomer.
+The InChI — IUPAC's International Chemical Identifier — has historically meant linking against a C library. Chemomer is a native Rust implementation of InChI generation: no toolkit, no FFI ceremony, one engine.
 
-Alongside the HTML pages, the site build emits a static, machine-readable NewsML-G2 feed at [/news-data/newsml.xml](/news-data/newsml.xml) together with per-article packages under `/news-data/articles/`. The Ribose network hub ingests this feed at build time, with canonical links pointing back to the corresponding post URLs on `www.chemomer.org`.
+Bindings exist for Python, TypeScript, and Ruby, and the [inchi-tests](https://github.com/chemomer/inchi-tests) corpus pins conformance so every binding produces the same identifiers for the same structures.
+
+Chemomer is developed in the open under the [chemomer organization](https://github.com/chemomer) — source, bindings, and the test corpus.
