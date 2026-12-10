@@ -3,12 +3,25 @@ date: 2026-12-09
 canonicalPath: "/blog/2026-12-09-newsml-g2-feed"
 schemaType: "BlogPosting"
 
-title: "Chemomer: a native InChI engine in Rust"
-description: "IUPAC InChI generation without the C toolkit — a native Rust engine with Python, TypeScript, and Ruby bindings."
+
+title: "Chemomer: a native Rust engine for the IUPAC International Chemical Identifier"
+description: "A native Rust engine for InChI generation, with no third-party binary at runtime, conformance-gated by a 5,627-fixture oracle corpus."
 ---
 
-The InChI — IUPAC's International Chemical Identifier — has historically meant linking against a C library. Chemomer is a native Rust implementation of InChI generation: no toolkit, no FFI ceremony, one engine.
+Generation of the InChI — the IUPAC International Chemical Identifier — has
+historically required a project to link against the reference C toolkit.
+Chemomer is a native Rust engine for InChI generation, with no third-party
+binary at runtime, and Python, TypeScript, and Ruby bindings over the same
+core.
 
-Bindings exist for Python, TypeScript, and Ruby, and the [inchi-tests](https://github.com/chemomer/inchi-tests) corpus pins conformance so every binding produces the same identifiers for the same structures.
+The identifier is made trustworthy by what it is pinned to. Chemomer is
+gated by the shared oracle corpus inchi-tests, 5,627 identity fixtures
+recorded from IUPAC inchi-1 (MIT) and pinned in continuous integration at
+v0.3.41; the IUPAC binary serves as a test oracle only and is never shipped or
+executed by the engine.
 
-Chemomer is developed in the open under the [chemomer organization](https://github.com/chemomer) — source, bindings, and the test corpus.
+Every standard layer is implemented: molecular
+formula, proton accounting with /p, canonical ranking with /c, mobile-H
+groups, the tetrahedral layers /t, /m and /s, and double-bond stereo with /b.
+Chemomer is developed under the chemomer organization, together with the test
+corpus.
