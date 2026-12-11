@@ -102,4 +102,34 @@ describe("NewsML-G2 spoke emission", () => {
       );
     }
   });
+
+  it("excludes internal network-membership posts and serves real product news", () => {
+    const postFiles = readdirSync(POSTS_DIR);
+    assert.ok(
+      !postFiles.some((name) => /newsml-g2-feed/i.test(name)),
+      "internal network-membership post must not exist in src/content/posts",
+    );
+
+    const feedXml = readFileSync(join(OUT_DIR, "newsml.xml"), "utf8");
+    assert.ok(
+      !/newsml-g2-feed/i.test(feedXml),
+      "internal network-membership post must not appear in newsml.xml",
+    );
+
+    const headlineMatch = feedXml.match(/<headline>([^<]+)<\/headline>/);
+    assert.ok(headlineMatch, "newsml.xml must contain a headline");
+    assert.match(headlineMatch[1], /Chemomer/);
+    assert.doesNotMatch(
+      headlineMatch[1],
+      /\b(joins|publishes|launches)\s+the\s+NewsML-G2\s+feed\b/i,
+    );
+
+    const listingHtml = readFileSync(join("dist", "blog", "index.html"), "utf8");
+    assert.ok(
+      !/newsml-g2-feed/i.test(listingHtml),
+      "internal network-membership post must not appear on /blog",
+    );
+    assert.match(listingHtml, /Chemomer: a native Rust engine for the IUPAC International Chemical Identifier/);
+    assert.match(listingHtml, /generates InChI, AuxInfo, and InChIKey from molfiles in native Rust/);
+  });
 });
