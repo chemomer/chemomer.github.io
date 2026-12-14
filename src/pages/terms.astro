@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout
+  title="Terms of Use — chemomer"
+  description="Terms of use and licensing for the chemomer website."
+  canonicalPath="/terms/"
+>
+
+<SiteHeader />
+
+<main>
+
+  <div class="hero">
+    <p class="eyebrow">Legal</p>
+    <h1>Terms of Use</h1>
+    <p>Licensing and terms governing the chemomer website and software.</p>
+  </div>
+
+  <section>
+    <h2>Website content license</h2>
+    <p class="lede">
+      Unless otherwise noted, documentation and written content on this website are licensed under
+      the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0
+      International License (CC BY 4.0)</a>.
+    </p>
+
+    <h2>Software license</h2>
+    <p class="lede">
+      The chemomer source code and bindings are open source software developed by
+      <a href="https://www.ribose.com">Ribose</a> and contributors, distributed under the terms
+      specified in each repository under
+      <a href="https://github.com/chemomer">github.com/chemomer</a>.
+    </p>
+
+    <h2>Disclaimer</h2>
+    <p class="lede">
+      This website and its documentation are provided “as is”, without warranty of any kind,
+      express or implied.
+    </p>
+  </section>
+
+</main>
+
+<SiteFooter />
+
+</BaseLayout>
