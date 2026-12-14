@@ -1,7 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ThemeToggle from '../../components/ThemeToggle.vue';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
 
 const posts = (await getCollection('posts')).sort(
   (a, b) => b.data.date.getTime() - a.data.date.getTime(),
@@ -14,14 +15,7 @@ const posts = (await getCollection('posts')).sort(
   canonicalPath="/blog"
 >
 
-<header>
-  <a class="wordmark" href="/">chemo<b>mer</b></a>
-  <nav>
-    <a href="/blog">News</a>
-    <a href="https://github.com/chemomer">GitHub</a>
-    <ThemeToggle client:load />
-  </nav>
-</header>
+<SiteHeader />
 
 <main>
   <div class="hero">
@@ -49,9 +43,6 @@ const posts = (await getCollection('posts')).sort(
   </section>
 </main>
 
-<footer>
-  <span>© 2026 chemomer contributors — MIT</span>
-  <span><code>~/src/chemomer/</code> · <a href="https://github.com/chemomer">github.com/chemomer</a></span>
-</footer>
+<SiteFooter />
 
 </BaseLayout>

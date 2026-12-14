@@ -14,6 +14,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run check:conformance
       - run: test -f dist/news-data/newsml.xml
       - run: node tests/acceptance/run.mjs --skip-build
       - run: npm test

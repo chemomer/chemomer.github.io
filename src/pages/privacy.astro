@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — chemomer"
+  description="Privacy policy for the chemomer website."
+  canonicalPath="/privacy/"
+>
+
+<SiteHeader />
+
+<main>
+
+  <div class="hero">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p>How this static website handles visitor information.</p>
+  </div>
+
+  <section>
+    <h2>Information we collect</h2>
+    <p class="lede">
+      This site is a static publication hosted on GitHub Pages for the chemomer open source
+      project, an open source project of <a href="https://www.ribose.com">Ribose</a>. It does not
+      run third-party analytics, tracking scripts, or advertising cookies.
+    </p>
+
+    <h2>Local preferences</h2>
+    <p class="lede">
+      When you toggle between light and dark themes, your preference is saved locally in your
+      browser via <code>localStorage</code> under the key <code>theme</code>. This value never
+      leaves your device.
+    </p>
+
+    <h2>Server logs and external links</h2>
+    <p class="lede">
+      GitHub Pages may record standard HTTP request metadata (such as IP address and user agent)
+      in accordance with the GitHub Privacy Statement. Links to external registries and
+      repositories (GitHub, crates.io, npm, PyPI, RubyGems, and shields.io) are governed by
+      their respective privacy policies.
+    </p>
+
+    <h2>Contact</h2>
+    <p class="lede">
+      Questions about this policy can be raised through the
+      <a href="https://github.com/chemomer">chemomer GitHub organization</a> or via
+      <a href="https://www.ribose.com">Ribose</a>.
+    </p>
+  </section>
+
+</main>
+
+<SiteFooter />
+
+</BaseLayout>
