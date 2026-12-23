@@ -3,7 +3,7 @@ date: 2026-12-09
 canonicalPath: "/blog/2026-12-09-introducing-chemomer"
 schemaType: "BlogPosting"
 title: "Chemomer: a native Rust engine for the IUPAC International Chemical Identifier"
-description: "Chemomer generates InChI, AuxInfo, and InChIKey from molfiles in native Rust — byte-exact against the IUPAC InChI 1.07.5 reference under a 116,047-fixture oracle corpus — with Python, TypeScript, and Ruby bindings over one core, and no third-party binary at runtime."
+description: "Chemomer generates InChI, AuxInfo, and InChIKey from molfiles in native Rust — byte-exact against the IUPAC InChI 1.07.5 reference under a 116,892-fixture oracle corpus — with Python, TypeScript, and Ruby bindings over one core, and no third-party binary at runtime."
 ---
 
 The IUPAC International Chemical Identifier — InChI — is the string that
@@ -55,7 +55,7 @@ reference cannot be told apart.
 Chemomer is the reimplementation done with the oracle. It is a native
 Rust engine that generates InChI, AuxInfo, and InChIKey from molfile
 input, with no native third-party binary at runtime, and it is gated by a
-shared corpus of 116,047 recorded identity fixtures against the IUPAC
+shared corpus of 116,892 recorded identity fixtures against the IUPAC
 reference implementation, at release 1.07.5, byte for byte. The IUPAC
 binary serves as a test oracle in continuous integration and is never
 shipped or executed by the engine; what the project distributes is
@@ -137,7 +137,7 @@ records identity fixtures: structures paired with the identifier strings
 that the IUPAC reference produces for them, recorded by a harness that
 drives the reference implementation as a black box. The corpus grew from
 1,559 fixtures in its earliest recorded release through successive
-breadth expansions to 116,047 fixtures at its current release, and the
+breadth expansions to 116,892 fixtures at its current release, and the
 breadth tranches were harvested from PubChem under a triple-agreement
 rule — a fixture enters the corpus only when the recording gem, the
 reference binary, and PubChem's own published identifier agree. The

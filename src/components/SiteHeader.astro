@@ -7,6 +7,7 @@ interface Props {
 
 const { isHome = false } = Astro.props;
 const packagesHref = isHome ? '#packages' : '/#packages';
+const quickstartHref = isHome ? '#quickstart' : '/#quickstart';
 ---
 
 <header>
@@ -28,6 +29,7 @@ const packagesHref = isHome ? '#packages' : '/#packages';
   </button>
   <nav id="site-nav" aria-label="Primary">
     <a href={packagesHref}>Packages</a>
+    <a href={quickstartHref}>Quick start</a>
     <a href="/blog/">News</a>
     <a href="https://github.com/chemomer">GitHub</a>
     <ThemeToggle client:load />
