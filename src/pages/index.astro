@@ -2,6 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+
+const rustSnippet = `use chemomer::Engine;
+
+let engine = Engine::from_molfile(molfile)?;
+println!("{}", engine.inchi_string()?);
+println!("{}", engine.inchikey()?);`;
+const pythonSnippet = `import chemomer
+
+inchi, key = chemomer.from_molfile(molfile)
+aux = chemomer.aux_from_molfile(molfile)`;
+const rubySnippet = `require "chemomer"
+
+inchi, key = Chemomer.from_molfile(molfile)
+aux = Chemomer.aux_from_molfile(molfile)`;
+const nodeSnippet = `const { from_molfile, aux_from_molfile, inchikey } = require("chemomer");
+
+const inchi = from_molfile(molfile);
+const aux = aux_from_molfile(molfile);
+const key = inchikey(molfile);`;
 ---
 
 <BaseLayout>
@@ -76,6 +95,29 @@ import SiteFooter from '../components/SiteFooter.astro';
         <p>Ruby bindings over the C ABI, published to RubyGems as <code>chemomer</code>.</p>
         <div class="meta"><span class="lang">Ruby</span>
           <a href="https://rubygems.org/gems/chemomer"><img src="https://img.shields.io/gem/v/chemomer.svg" alt="RubyGems"></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <h2>Quick start</h2>
+    <p class="lede">Molfile in, InChI, AuxInfo and InChIKey out — the same engine behind every binding.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Rust</h3>
+        <pre class="snippet"><code>{rustSnippet}</code></pre>
+      </div>
+      <div class="card">
+        <h3>Python</h3>
+        <pre class="snippet"><code>{pythonSnippet}</code></pre>
+      </div>
+      <div class="card">
+        <h3>Ruby</h3>
+        <pre class="snippet"><code>{rubySnippet}</code></pre>
+      </div>
+      <div class="card">
+        <h3>Node</h3>
+        <pre class="snippet"><code>{nodeSnippet}</code></pre>
       </div>
     </div>
   </section>
